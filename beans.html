@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Easy Farmhouse Green Beans</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Thin, rounded farmhouse-style font -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #7aa86e;
+      --green-soft: #dfeee0;
+      --green-deep: #4f7b4d;
+      --cream: #fff9f1;
+      --tan: #f0e0c8;
+      --orange: #f2a15c;
+      --border-radius-large: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Quicksand", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #f6fbe9 0%, #fef8f2 45%, #f7f1e6 100%);
+      color: #374036;
+      text-align: center;
+    }
+
+    a {
+      color: var(--green-deep);
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-decoration-thickness: 1px;
+    }
+
+    a:hover {
+      text-decoration-style: solid;
+    }
+
+    .page-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 12px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 960px;
+      background: var(--cream);
+      border-radius: var(--border-radius-large);
+      border: 1px solid rgba(122, 168, 110, 0.2);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.06);
+      padding: 20px 16px 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .card {
+        padding: 24px 32px 34px;
+      }
+    }
+
+    .card::before,
+    .card::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      height: 10px;
+      background-image: linear-gradient(
+        to right,
+        rgba(240, 224, 200, 0.9) 0,
+        rgba(240, 224, 200, 0.9) 18%,
+        transparent 18%,
+        transparent 22%,
+        rgba(240, 224, 200, 0.9) 22%,
+        rgba(240, 224, 200, 0.9) 40%,
+        transparent 40%,
+        transparent 43%,
+        rgba(240, 224, 200, 0.9) 43%,
+        rgba(240, 224, 200, 0.9) 58%,
+        transparent 58%,
+        transparent 61%,
+        rgba(240, 224, 200, 0.9) 61%,
+        rgba(240, 224, 200, 0.9) 80%,
+        transparent 80%,
+        transparent 83%,
+        rgba(240, 224, 200, 0.9) 83%,
+        rgba(240, 224, 200, 0.9) 100%
+      );
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .card::before {
+      top: 0;
+    }
+
+    .card::after {
+      bottom: 0;
+    }
+
+    /* Compact header */
+    .tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(223, 238, 224, 0.9);
+      border: 1px dashed rgba(122, 168, 110, 0.5);
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .tagline span.icon-circle {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: white;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    h1 {
+      font-weight: 600;
+      font-size: clamp(1.7rem, 2.1vw + 1.4rem, 2.2rem);
+      margin: 4px 0 6px;
+      color: var(--green-deep);
+      letter-spacing: 0.02em;
+    }
+
+    .subtitle {
+      max-width: 520px;
+      margin: 0 auto 10px;
+      font-size: 0.92rem;
+      color: #505a4d;
+    }
+
+    .subtitle-strong {
+      font-weight: 600;
+      color: var(--green-deep);
+    }
+
+    .bubbles-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .bubble {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(122, 168, 110, 0.25);
+      font-size: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .bubble-emoji {
+      font-size: 0.95rem;
+    }
+
+    /* Recipe category filter */
+    .filter-wrap {
+      margin: 4px auto 12px;
+      max-width: 680px;
+    }
+
+    .filter-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #768373;
+      margin-bottom: 4px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      border-radius: 999px;
+      border: 1px solid rgba(122, 168, 110, 0.4);
+      padding: 4px 11px;
+      font-size: 0.8rem;
+      background: rgba(255, 255, 255, 0.9);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-btn span {
+      font-size: 0.9rem;
+    }
+
+    .filter-btn.active {
+      background: var(--green-soft);
+      border-color: var(--green-deep);
+      color: var(--green-deep);
+      font-weight: 600;
+    }
+
+    .tiny-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #768373;
+      margin: 8px 0 2px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 8px auto 8px;
+      color: #3b453a;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(223, 238, 224, 0.7);
+    }
+
+    .section-title .emoji {
+      font-size: 1.1rem;
+    }
+
+    .grid {
+      display: grid;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .method-card {
+      background: #ffffff;
+      border-radius: 20px;
+      border: 1px solid rgba(122, 168, 110, 0.2);
+      padding: 12px 14px 14px;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .method-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .method-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(223, 238, 224, 0.4), transparent 55%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .method-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .method-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--green-deep);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .method-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+    }
+
+    .difficulty-pill {
+      font-size: 0.72rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(242, 161, 92, 0.08);
+      border: 1px dashed rgba(242, 161, 92, 0.7);
+      color: #a65c22;
+      white-space: nowrap;
+    }
+
+    .time-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(122, 168, 110, 0.08);
+      border: 1px solid rgba(122, 168, 110, 0.4);
+      margin-bottom: 4px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .time-tag span {
+      font-size: 0.95rem;
+    }
+
+    .steps {
+      list-style: none;
+      margin: 0;
+      margin-top: 4px;
+      padding-left: 0;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      position: relative;
+      z-index: 1;
+    }
+
+    .steps li {
+      margin: 2px 0;
+      padding-left: 1.3em;
+      position: relative;
+      text-align: left;
+    }
+
+    .steps li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--green-deep);
+      font-size: 1rem;
+    }
+
+    .tip {
+      margin-top: 6px;
+      padding: 6px 9px;
+      border-radius: 14px;
+      background: rgba(255, 249, 241, 0.9);
+      border: 1px dotted rgba(122, 168, 110, 0.4);
+      font-size: 0.78rem;
+      text-align: left;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tip strong {
+      color: #a65c22;
+    }
+
+    .divider {
+      margin: 18px auto 14px;
+      width: 150px;
+      height: 1px;
+      border-bottom: 1px dashed rgba(122, 168, 110, 0.4);
+      position: relative;
+    }
+
+    .divider::before {
+      content: "🥕";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -60%);
+      background: var(--cream);
+      padding: 0 8px;
+      font-size: 0.95rem;
+    }
+
+    .map-section {
+      margin-top: 10px;
+    }
+
+    .map-card {
+      max-width: 640px;
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(122, 168, 110, 0.25);
+      background: #fff;
+      padding: 10px 10px 14px;
+    }
+
+    .map-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--green-deep);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .map-note {
+      font-size: 0.8rem;
+      color: #6a7467;
+      margin-top: 6px;
+    }
+
+    iframe {
+      border: 0;
+      width: 100%;
+      height: 260px;
+      border-radius: 16px;
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      font-size: 0.84rem;
+      color: #6a7467;
+    }
+
+    .footer-note strong {
+      color: var(--green-deep);
+    }
+
+    /* Hidden utility */
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <main class="card">
+      <div class="tagline">
+        <span class="icon-circle">🫘</span>
+        Farmhouse Green Beans
+      </div>
+
+      <h1>Quick Ways to Cook Green Beans</h1>
+      <p class="subtitle">
+        Beginner-friendly ways to cook
+        <a href="https://en.wikipedia.org/wiki/Green_bean" target="_blank" rel="noopener noreferrer">green beans</a>
+        using everyday tools. Scroll, pick a method, and you&rsquo;re cooking.
+        <span class="subtitle-strong">No chef skills needed.</span>
+      </p>
+
+      <div class="bubbles-row">
+        <div class="bubble"><span class="bubble-emoji">🫛</span> Fresh, frozen, or canned</div>
+        <div class="bubble"><span class="bubble-emoji">⏱️</span> Most ready in 10–20 min</div>
+      </div>
+
+      <!-- Recipe Category Filter -->
+      <section class="filter-wrap" aria-label="Recipe category filter">
+        <div class="filter-label">Recipe category</div>
+        <div class="filter-row">
+          <button class="filter-btn active" data-filter="all">
+            <span>🧺</span> All
+          </button>
+          <button class="filter-btn" data-filter="beginner">
+            <span>🌱</span> Beginner-safe
+          </button>
+          <button class="filter-btn" data-filter="onepan">
+            <span>🥘</span> One-pan comfort
+          </button>
+          <button class="filter-btn" data-filter="microwave">
+            <span>📦</span> Microwave / no-stove
+          </button>
+          <button class="filter-btn" data-filter="oven">
+            <span>🔥</span> Oven &amp; air fryer
+          </button>
+        </div>
+      </section>
+
+      <!-- Basic prep kept short so recipes appear quickly -->
+      <div class="tiny-label">Start here</div>
+      <div class="section-title">
+        <span class="emoji">🫛</span>
+        Basic Prep (for Any Method)
+      </div>
+
+      <div class="grid">
+        <div class="method-card" data-category="beginner">
+          <div class="method-header">
+            <div class="method-title">
+              <div class="method-icon">🧺</div>
+              Wash &amp; Trim
+            </div>
+          </div>
+          <ul class="steps">
+            <li>Rinse beans in cool water to remove any dirt.</li>
+            <li>Snap or cut off the stem ends (the tough ends that were attached to the plant).</li>
+            <li>Toss any beans that look limp or browned.</li>
+          </ul>
+          <p class="tip">
+            <strong>Frozen?</strong> Bags of frozen
+            <a href="https://en.wikipedia.org/wiki/Green_bean" target="_blank" rel="noopener noreferrer">green beans</a>
+            are usually pre-trimmed. Just open and cook.
+          </p>
+        </div>
+
+        <div class="method-card" data-category="beginner">
+          <div class="method-header">
+            <div class="method-title">
+              <div class="method-icon">🥕</div>
+              Simple Seasoning
+            </div>
+          </div>
+          <ul class="steps">
+            <li>Always finish with a little salt and pepper and then taste.</li>
+            <li>Add fat: a spoon of butter or
+              <a href="https://en.wikipedia.org/wiki/Olive_oil" target="_blank" rel="noopener noreferrer">olive oil</a>.</li>
+            <li>Easy flavor boosters: garlic powder (or a small clove of
+              <a href="https://en.wikipedia.org/wiki/Garlic" target="_blank" rel="noopener noreferrer">garlic</a>), a squeeze of lemon, or grated cheese.</li>
+          </ul>
+          <p class="tip">
+            <strong>Nervous about over-seasoning?</strong> Add a tiny pinch, taste, then add a bit more until you like it.
+          </p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="tiny-label">Foolproof options</div>
+      <div class="section-title">
+        <span class="emoji">🍲</span>
+        Super Easy, Beginner-Friendly Methods
+      </div>
+
+      <div class="grid grid-2">
+        <!-- Method 1: Boiled & Buttered -->
+        <article class="method-card" data-category="beginner">
+          <div class="method-header">
+            <div class="method-title">
+              <div class="method-icon">🫛</div>
+              Boiled &amp; Buttered
+            </div>
+            <div class="difficulty-pill">Very Easy</div>
+          </div>
+          <div class="time-tag">
+            ⏱️ <span>8–10 minutes</span>
+          </div>
+          <ul class="steps">
+            <li>Fill a pot with water, add a big pinch of salt, and bring it to a boil.</li>
+            <li>Add the green beans. Set a timer for <strong>4 minutes</strong>.</li>
+            <li>Check a bean: if it&rsquo;s very crunchy, keep cooking 2–4 more minutes.</li>
+            <li>Drain well. Add a spoon of butter and toss.</li>
+            <li>Season with salt, pepper, and (optional) a squeeze of lemon.</li>
+          </ul>
+          <p class="tip">
+            <strong>Overcooked a little?</strong> Call them &ldquo;southern-style&rdquo; and enjoy.
+          </p>
+        </article>
+
+        <!-- Method 2: Microwave Steamed -->
+        <article class="method-card" data-category="microwave">
+          <div class="method-header">
+            <div class="method-title">
+              <div class="method-icon">📦</div>
+              Microwave Steamed
+            </div>
+            <div class="difficulty-pill">Very Easy</div>
+          </div>
+          <div class="time-tag">
+            ⏱️ <span>5–7 minutes</span>
+          </div>
+          <ul class="steps">
+            <li>Put beans in a microwave-safe bowl. Add 2–3 tablespoons of water.</li>
+            <li>Cover with a plate (leave a small gap for steam).</li>
+            <li>Microwave on high for <strong>3 minutes</strong>.</li>
+            <li>Carefully uncover (steam is hot!) and poke a bean with a fork.</li>
+            <li>If too firm, stir and microwave 1–2 minutes more.</li>
+            <li>Drain water. Add salt, pepper, and butter or oil.</li>
+          </ul>
+          <p class="tip">
+            You&rsquo;re basically using your
+            <a href="https://en.wikipedia.org/wiki/Microwave_oven" target="_blank" rel="noopener noreferrer">microwave oven</a>
+            as a tiny steamer—perfect for dorms or small kitchens.
+          </p>
+        </article>
+
+        <!-- Method 3: Sheet Pan Roasted -->
+        <article class="method-card" data-category="oven">
+          <div class="method-header">
+            <div class="method-title">
+              <div class="method-icon">🥕</div>
+              Sheet Pan Roasted
+            </div>
+            <div class="difficulty-pill">Easy</div>
+          </div>
+          <div class="time-tag">
+            ⏱️ <span>15–20 minutes</span>
+          </div>
+          <ul class="steps">
+            <li>Heat oven to <strong>425°F (220°C)</strong>.</li>
+            <li>Spread beans on a baking sheet. Drizzle with olive oil, sprinkle salt and pepper.</li>
+            <li>Toss until every bean looks shiny.</li>
+            <li>Spread into one layer, not piled up.</li>
+            <li>Bake 12–18 minutes, checking at 10 minutes, until slightly browned and wrinkly.</li>
+          </ul>
+          <p class="tip">
+            Add slices of
+            <a href="https://en.wikipedia.org/wiki/Carrot" target="_blank" rel="noopener noreferrer">carrot</a>
+            and
+            <a href="https://en.wikipedia.org/wiki/Potato" target="_blank" rel="noopener noreferrer">little potatoes</a>
+            for a full farmhouse pan.
+          </p>
+        </article>
+
+        <!-- Method 4: Skillet with Garlic -->
+        <article class="method-card" data-category="beginner">
+          <div class="method-header">
+            <div class="method-title">
+              <div class="method-icon">🍳</div>
+              Simple Skillet Garlic Beans
+            </div>
+            <div class="difficulty-pill">Easy</div>
+          </div>
+          <div class="time-tag">
+            ⏱️ <span>10–12 minutes</span>
+          </div>
+          <ul class="steps">
+            <li>Heat a spoon of oil or butter in a pan on medium heat.</li>
+            <li>Add beans and a pinch of salt. Stir every minute.</li>
+            <li>After ~5 minutes, add 1 minced garlic clove or garlic powder.</li>
+            <li>Cook 3–5 more minutes, until bright green with a few brown spots.</li>
+            <li>Taste and adjust seasoning.</li>
+          </ul>
+          <p class="tip">
+            Fresh
+            <a href="https://en.wikipedia.org/wiki/Garlic" target="_blank" rel="noopener noreferrer">garlic</a>
+            burns quickly—if that stresses you out, use garlic powder.
+          </p>
+        </article>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="tiny-label">Low effort, high comfort</div>
+      <div class="section-title">
+        <span class="emoji">🥘</span>
+        One-Pan &amp; Canned Comfort
+      </div>
+
+      <div class="grid grid-2">
+        <!-- Method 5: Beans & Potatoes -->
+        <article class="method-card" data-category="onepan">
+          <div class="method-header">
+            <div class="method-title">
+              <div class="method-icon">🥔</div>
+              Beans &amp; Little Potatoes
+            </div>
+            <div class="difficulty-pill">Easy</div>
+          </div>
+          <div class="time-tag">
+            ⏱️ <span>20–25 minutes</span>
+          </div>
+          <ul class="steps">
+            <li>Slice small potatoes into bite-size pieces.</li>
+            <li>Add potatoes, a splash of water, and a drizzle of oil to a pan. Sprinkle salt.</li>
+            <li>Cover and cook on medium, stirring now and then, until almost tender (10–12 min).</li>
+            <li>Add green beans on top plus more salt and pepper.</li>
+            <li>Cover and cook 5–8 more minutes, until beans and potatoes are soft.</li>
+          </ul>
+          <p class="tip">
+            Finish with a spoon of butter and a tiny splash of vinegar or lemon to brighten everything up.
+          </p>
+        </article>
+
+        <!-- Method 6: Canned Beans Glow-Up -->
+        <article class="method-card" data-category="beginner">
+          <div class="method-header">
+            <div class="method-title">
+              <div class="method-icon">🥫</div>
+              Canned Green Bean Glow-Up
+            </div>
+            <div class="difficulty-pill">Very Easy</div>
+          </div>
+          <div class="time-tag">
+            ⏱️ <span>8–10 minutes</span>
+          </div>
+          <ul class="steps">
+            <li>Drain canned green beans (rinse quickly if you want less salt).</li>
+            <li>Melt a spoon of butter or heat oil in a pan on medium.</li>
+            <li>Add beans, black pepper, and garlic powder.</li>
+            <li>Cook 5–7 minutes, stirring, until hot and a little less watery.</li>
+            <li>Taste and adjust seasoning.</li>
+          </ul>
+          <p class="tip">
+            Top with crispy fried onions or shredded cheese for an easy twist on classic
+            <a href="https://en.wikipedia.org/wiki/Green_bean_casserole" target="_blank" rel="noopener noreferrer">green bean casserole</a>
+            flavors.
+          </p>
+        </article>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="tiny-label">For oven & gadgets</div>
+      <div class="section-title">
+        <span class="emoji">🍽️</span>
+        Extra Ways (Oven, Air Fryer &amp; Freezer)
+      </div>
+
+      <div class="grid grid-2">
+        <!-- Method 7: Air Fryer -->
+        <article class="method-card" data-category="oven">
+          <div class="method-header">
+            <div class="method-title">
+              <div class="method-icon">🌬️</div>
+              Air Fryer Green Beans
+            </div>
+            <div class="difficulty-pill">Easy</div>
+          </div>
+          <div class="time-tag">
+            ⏱️ <span>8–12 minutes</span>
+          </div>
+          <ul class="steps">
+            <li>Toss beans with a little oil, salt, and pepper.</li>
+            <li>Place them in the air fryer basket in a mostly single layer.</li>
+            <li>Cook at <strong>380–400°F (190–200°C)</strong> for 7–10 minutes.</li>
+            <li>Shake the basket halfway through cooking.</li>
+            <li>They&rsquo;re done when lightly browned and crisp at the edges.</li>
+          </ul>
+          <p class="tip">
+            An
+            <a href="https://en.wikipedia.org/wiki/Air_fryer" target="_blank" rel="noopener noreferrer">air fryer</a>
+            basically acts like a tiny convection oven—sprinkle a little Parmesan on hot beans for a snack.
+          </p>
+        </article>
+
+        <!-- Method 8: Frozen Bag Rescue -->
+        <article class="method-card" data-category="onepan">
+          <div class="method-header">
+            <div class="method-title">
+              <div class="method-icon">❄️</div>
+              Frozen Green Bean Rescue
+            </div>
+            <div class="difficulty-pill">Very Easy</div>
+          </div>
+          <div class="time-tag">
+            ⏱️ <span>10–12 minutes</span>
+          </div>
+          <ul class="steps">
+            <li>Pour frozen beans straight into a pan—no thawing needed.</li>
+            <li>Add a small splash of water and a pinch of salt.</li>
+            <li>Cook on medium, stirring occasionally, until most of the water is gone.</li>
+            <li>Add butter or oil and cook 2–3 more minutes to get a bit of color.</li>
+            <li>Season with pepper, garlic powder, and lemon if you like.</li>
+          </ul>
+          <p class="tip">
+            If they feel too soft, cook another minute or two so extra moisture evaporates.
+          </p>
+        </article>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Map to local farmers market in Provo on Center Street -->
+      <section class="map-section" aria-label="Provo farmers market location">
+        <div class="tiny-label">Local farmers market</div>
+        <div class="section-title">
+          <span class="emoji">🛒</span>
+          Visit the Provo Farmers Market
+        </div>
+        <div class="map-card">
+          <div class="map-title">
+            <span>🗺️</span>
+            Pioneer Park • 500 W Center St, Provo, UT
+          </div>
+          <iframe
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Pioneer+Park,+500+W+Center+St,+Provo,+UT+84601&output=embed">
+          </iframe>
+          <p class="map-note">
+            In season, the <a href="https://en.wikipedia.org/wiki/Farmers%27_market" target="_blank" rel="noopener noreferrer">farmers&rsquo; market</a>
+            sets up here on Center Street in historic downtown Provo. Grab fresh
+            <a href="https://en.wikipedia.org/wiki/Green_bean" target="_blank" rel="noopener noreferrer">green beans</a>,
+            <a href="https://en.wikipedia.org/wiki/Carrot" target="_blank" rel="noopener noreferrer">carrots</a>,
+            and more, then come back to this page to cook them.
+          </p>
+        </div>
+      </section>
+
+      <p class="footer-note">
+        <strong>Biggest secret:</strong> taste as you go. Add a little salt, a little fat, and don&rsquo;t be afraid of simple
+        seasoning. Your green beans will absolutely do their cozy farmhouse job.
+      </p>
+    </main>
+  </div>
+
+  <script>
+    // Simple recipe category filter
+    (function () {
+      const buttons = document.querySelectorAll(".filter-btn");
+      const cards = document.querySelectorAll(".method-card");
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const filter = btn.getAttribute("data-filter");
+
+          // Update active state
+          buttons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          // Show/hide cards
+          cards.forEach((card) => {
+            const cat = card.getAttribute("data-category");
+            if (filter === "all" || cat === filter) {
+              card.classList.remove("hidden");
+            } else {
+              card.classList.add("hidden");
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
